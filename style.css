@@ -1,0 +1,294 @@
+/*
+Este arquivo CSS é o responsável por toda a parte visual do site.
+Ele define cores, tamanhos de fontes, o layout dos elementos e garante que o design seja consistente.
+*/
+
+/*
+Definindo a paleta de cores do projeto.
+Usar variáveis aqui facilita muito! Se você quiser mudar uma cor,
+basta alterar o valor aqui em cima e ela se aplica em todo o site.
+*/
+:root {
+    --primary-color: #38b464;   /* Um verde vibrante para botões e links */
+    --secondary-color: #ff914d;  /* Um laranja alegre para o efeito hover */
+    --accent-color: #ffc200;    /* Um amarelo para um toque extra, se precisar */
+    --dark-color: #2c3e50;      /* Cor escura e profissional para a maioria dos textos */
+    --light-color: #ecf0f1;      /* Um cinza claro para o fundo do site */
+    --text-on-primary: white;   /* Garante que o texto em cima de cores vibrantes seja sempre branco */
+}
+
+/*
+Configurações globais do corpo da página (body).
+Isso define a fonte, cor de fundo e espaçamento padrão para todo o site.
+*/
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/*
+Estilização dos botões e links de chamada para ação.
+O `display: inline-block` é ótimo para controlar o espaçamento e o tamanho.
+*/
+.cta-button, .btn-detalhes, .btn-contato {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+    padding: 0.8rem 2rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover, .btn-detalhes:hover, .btn-contato:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-on-primary);
+}
+
+/*
+Estilos para o cabeçalho e navegação.
+Usamos `flexbox` para alinhar os elementos de forma fácil.
+*/
+header {
+    background-color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    font-weight: bold;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/*
+Estilo para a seção de herói (primeira seção da página inicial).
+É a parte que mais chama a atenção.
+*/
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/*
+Layout da seção de destaques (features).
+Também usamos `flexbox` aqui para o layout responsivo.
+*/
+.features {
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.feature-item {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 250px;
+}
+
+.feature-item img {
+    /* Define o tamanho dos ícones e garante que eles caibam no espaço sem esticar */
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+/*
+Estilo para o rodapé do site.
+*/
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    margin-top: 2rem;
+}
+
+/*
+Layout da galeria de pets.
+Aqui usamos `grid` para criar uma grade de cartões que se adapta a diferentes telas.
+*/
+.pet-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.pet-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+}
+
+.pet-card img {
+    /* Padroniza o tamanho das imagens dos pets para que fiquem todas iguais */
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.pet-card h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.btn-detalhes {
+    margin-bottom: 1rem;
+}
+
+/*
+Estilo para a página de ONGs.
+Usamos um layout similar ao da galeria de pets.
+*/
+.ongs-section {
+    text-align: center;
+}
+
+.ong-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    text-align: left;
+}
+
+.ong-item {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.ong-item img {
+    /* Padroniza o tamanho das logos das ONGs */
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Deixa a imagem redonda */
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+/*
+Estilo para a página "Sobre".
+A lista tem um design mais clean para facilitar a leitura.
+*/
+.about-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.about-section ul li {
+    background-color: white;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+/*
+Estilo para a página de Detalhes do Pet.
+*/
+.pet-details-section {
+    text-align: center;
+}
+
+.pet-details-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* Responsividade Básica (Media Queries) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
